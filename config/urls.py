@@ -19,10 +19,13 @@ from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
 
+from catalog.views import products_list, product_detail
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('catalog/', include('catalog.urls', namespace='catalog'))
+    path('catalog/', include('catalog.urls', namespace='catalog')),
+    path('', products_list),
+    path('products/<int:pk>', product_detail, name='product_detail')
 ]
 
 if settings.DEBUG:
