@@ -1,22 +1,14 @@
 from django.shortcuts import render, get_object_or_404
-
+from django.views.generic import ListView, CreateView, UpdateView, DetailView, DeleteView
 from catalog.models import Product
 
 
 # Create your views here.
 
-def home(request):
-    return render(request, 'catalog/home.html')
+class ProductListView(ListView):
+    model = Product
 
-def contacts(request):
-    return render(request, 'catalog/contacts.html')
 
-def products_list(request):
-    products = Product.objects.all()
-    context = {"products": products}
-    return render(request, 'products_list.html', context)
+class ProductDetailView(DetailView):
+    model = Product
 
-def product_detail(request, pk):
-    product = get_object_or_404(Product, pk=pk)
-    context = {'product': product}
-    return render(request, 'product_detail.html', context)
