@@ -1,7 +1,7 @@
 {% extends 'catalog/includes/base.html' %}
 {% block content %}
 <div class="container">
-  <dic class="row">
+  <div class="row">
     <div class="col">
       <form class="row" method="post" enctype="multipart/form-data">
         <div class="card">
@@ -10,7 +10,11 @@
             {{ form.as_p }}
           </div>
           <button type="submit" class="btn btn-primary">
+            {% if object %}
+            Сохранить
+            {% else %}
             Добавить
+            {% endif %}
           </button>
         </div>
       </form>

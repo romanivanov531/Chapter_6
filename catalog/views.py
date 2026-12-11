@@ -18,3 +18,18 @@ class ProductCreateView(CreateView):
     model = Product
     fields = ['name', 'description', 'image', 'category', 'price']
     success_url = reverse_lazy('catalog:products_list')
+
+
+class ProductUpdateView(UpdateView):
+    model = Product
+    fields = ['name', 'description', 'image', 'category', 'price']
+    success_url = reverse_lazy('catalog:products_list')
+
+
+class ProductDeleteView(DeleteView):
+    model = Product
+    success_url = reverse_lazy('catalog:products_list')
+
+
+class ContactsView(TemplateView):
+    template_name = 'catalog/contacts.html'
