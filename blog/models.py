@@ -10,3 +10,10 @@ class Publication(models.Model):
     created_at = models.DateField(auto_now_add=True)
     publication = models.BooleanField(default=False)
     views_count = models.IntegerField(default=1)
+
+    def __str__(self):
+        return self.title
+
+    class Meta:
+        verbose_name = 'публикация'
+        verbose_name_plural = 'публикации'
