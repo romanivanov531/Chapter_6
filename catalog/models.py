@@ -24,8 +24,8 @@ class Product(models.Model):
     image = models.ImageField(upload_to='photos/', verbose_name='Фотография')
     category = models.ForeignKey(Category, on_delete=models.CASCADE,verbose_name='Категория', related_name='products')
     price = models.IntegerField(verbose_name='Цена', help_text='Введите цену продукта')
-    created_at = models.DateField(auto_now=True)
-    updated_at = models.DateField()
+    created_at = models.DateField(auto_now_add=True)
+    updated_at = models.DateField(auto_now=True)
 
     def __str__(self):
         return self.name

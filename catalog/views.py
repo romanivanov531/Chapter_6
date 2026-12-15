@@ -1,22 +1,37 @@
 from django.shortcuts import render, get_object_or_404
+from django.urls import reverse_lazy
+from django.views.generic import ListView, CreateView, UpdateView, DetailView, DeleteView, TemplateView
 
+from catalog.forms import ProductForm
 from catalog.models import Product
 
 
 # Create your views here.
 
-def home(request):
-    return render(request, 'catalog/home.html')
+class ProductListView(ListView):
+    model = Product
 
-def contacts(request):
-    return render(request, 'catalog/contacts.html')
 
-def products_list(request):
-    products = Product.objects.all()
-    context = {"products": products}
-    return render(request, 'products_list.html', context)
+class ProductDetailView(DetailView):
+    model = Product
 
-def product_detail(request, pk):
-    product = get_object_or_404(Product, pk=pk)
-    context = {'product': product}
-    return render(request, 'product_detail.html', context)
+
+class ProductCreateView(CreateView):
+    model = Product
+    form_class = ProductForm
+    success_url = reverse_lazy('catalog:products_list')
+
+
+class ProductUpdateView(UpdateView):
+    model = Product
+    form_class = ProductForm
+    success_url = reverse_lazy('catalog:products_list')
+
+
+class ProductDeleteView(DeleteView):
+    model = Product
+    success_url = reverse_lazy('catalog:products_list')
+
+
+class ContactsView(TemplateView):
+    template_name = 'catalog/contacts.html'
