@@ -165,4 +165,4 @@ MAILERS = {
 # EMAIL_USE_TLS = False
 # EMAIL_USE_SSL = True
 
-DEFAULT_FROM_EMAIL = "no-reply@example.com"
+DEFAULT_FROM_EMAIL = os.getenv('EMAIL_HOST_USER')
