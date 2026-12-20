@@ -11,6 +11,7 @@ class User(AbstractUser):
     phone_number = models.CharField(max_length=35, verbose_name='Телефон', blank=True, null=True, help_text='Введите номер телефона')
     avatar = models.ImageField(upload_to='users/avatars/',verbose_name='Аватар',  blank=True, null=True, help_text='Загрузите аватар')
     country = models.CharField(max_length=50, verbose_name='Страна', blank=True, null=True, help_text='Введите страну')
+    token = models.CharField(max_length=100, verbose_name='Token', blank=True, null=True)
 
     USERNAME_FIELD = 'email'
     REQUIRED_FIELDS = []

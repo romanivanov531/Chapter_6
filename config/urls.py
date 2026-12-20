@@ -24,6 +24,7 @@ from catalog.views import  ProductListView
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('catalog/', include('catalog.urls', namespace='catalog')),
+    path('users/', include('users.urls', namespace='users')),
     path('blog/', include('blog.urls', namespace='blog')),
     path('', ProductListView.as_view()),
 ]
