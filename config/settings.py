@@ -143,13 +143,12 @@ LOGOUT_REDIRECT_URL = '/'
 
 MAILERS = {
     'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+        'BACKEND': 'django.core.mail.backends.smtp.EmailBackend',
         'OPTIONS': {
             'host': 'smtp.yandex.ru',
             'port': 465,
             'username': os.getenv('EMAIL_HOST_USER'),
             'password': os.getenv('EMAIL_HOST_PASSWORD'),
-            'use_tls': False,
             'use_ssl': True
         }
     },
