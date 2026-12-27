@@ -1,6 +1,7 @@
 from django.forms import ModelForm
 from django.core.exceptions import ValidationError
 from catalog.models import Product
+from users import forms
 
 
 class ProductForm(ModelForm):
@@ -56,3 +57,9 @@ class ProductForm(ModelForm):
         if price <= 0:
             raise ValidationError('Цена не должна быть меньше нуля')
         return price
+
+
+class ProductModeratorForm(ModelForm):
+    class Meta:
+        model = Product
+        fields = ("price", "category")

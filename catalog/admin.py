@@ -8,7 +8,7 @@ from users.models import User
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
-    list_display = ('id', 'name', 'price', 'category')
+    list_display = ('id', 'name', 'price', 'category', 'publication_status')
     list_filter = ('category__name',)
     search_fields = ('name', 'description')
 
